@@ -11,16 +11,22 @@
  * Layout: ≥768px a staggered two-column grid; phones one scroll-snap row (the
  * column wrappers switch to display: contents, `order` keeps the sequence).
  * JS off / reduced motion: the tidy grid, nothing hidden.
+ * - Each photo is the cover of an album: clicking it opens a viewer (native
+ *   <dialog>) with every photo from that session — arrows, arrow keys, swipe
+ *   and thumbnails; Esc, the close button or the backdrop closes it. Large
+ *   files are only fetched once an album is opened.
  * Motion v4 (Onda's "studio"), desktop: the photos are dealt onto the table.
  * Each one rises into a stack in the middle of the track (scale 0.66, tilted),
  * then deals out to its place as you scroll (scrubbed; Onda's ease-out). This
  * replaces v3's one-shot clip wipe. Phones keep the fade-ups.
  */
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
 import home from '../../data/home.json';
 import { field } from '../../lib/placeholder';
 import BlurImage from '../BlurImage.astro';
 import SectionHeader from '../SectionHeader.astro';
+import Icon from '../Icon.astro';
 
 const photos = (await getCollection('gallery'))
   .sort((a, b) => a.data.order - b.data.order)
@@ -29,6 +35,23 @@ const photos = (await getCollection('gallery'))
     return { ...p.data, index: i, altText: alt.placeholder ? `Placeholder photo: ${alt.value}` : alt.value };
   })
   .filter((p) => p.image);
+
+// Albums for the viewer: the cover first, then the rest.
+const albums = await Promise.all(
+  photos.map(async (p) => ({
+    title: p.caption,
+    year: p.year,
+    photos: await Promise.all(
+      [{ image: p.image!, alt: p.altText }, ...p.more].map(async (x) => ({
+        alt: x.alt,
+        full: (await getImage({ src: x.image, width: Math.min(1280, x.image.width), format: 'webp', quality: 82 })).src,
+        thumb: (await getImage({ src: x.image, width: 160, format: 'webp' })).src,
+        w: x.image.width,
+        h: x.image.height,
+      }))
+    ),
+  }))
+);
 
 const columns = [photos.filter((p) => p.index % 2 === 0), photos.filter((p) => p.index % 2 === 1)];
 const SIZES = '(min-width: 1024px) 480px, (min-width: 768px) 46vw, 80vw';
@@ -54,7 +77,12 @@ const SIZES = '(min-width: 1024px) 480px, (min-width: 768px) 46vw, 80vw';
                 data-photo={p.index}
                 data-cursor="View"
               >
-                <BlurImage src={p.image!} alt={p.altText} sizes={SIZES} class="photo__img" />
+                <div class="photo__frame">
+                  <BlurImage src={p.image!} alt={p.altText} sizes={SIZES} class="photo__img" />
+                  <button type="button" class="photo__open" data-album={p.index} aria-haspopup="dialog" aria-label={`Open album: ${p.caption}, ${p.more.length + 1} photos`}>
+                    <span class="photo__count" aria-hidden="true">{p.more.length + 1} photos</span>
+                  </button>
+                </div>
                 <figcaption class="photo__caption">
                   <span>{p.caption}</span>
                   <span class="photo__sep" aria-hidden="true">/</span>
@@ -68,9 +96,160 @@ const SIZES = '(min-width: 1024px) 480px, (min-width: 768px) 46vw, 80vw';
       }
     </div>
   </div>
+
+  <dialog class="album" data-album-viewer aria-labelledby="album-title" data-lenis-prevent>
+    <div class="album__bar">
+      <p class="album__title"><span id="album-title" data-album-title></span> <span class="album__year" data-album-year></span></p>
+      <p class="album__pos" data-album-pos aria-live="polite"></p>
+      <button type="button" class="album__btn" data-album-close aria-label="Close album" autofocus><Icon name="close" size={22} /></button>
+    </div>
+    <div class="album__stage" data-album-stage>
+      <img class="album__img" data-album-img alt="" draggable="false" />
+      <button type="button" class="album__btn album__btn--prev" data-album-step="-1" aria-label="Previous photo"><Icon name="arrow-right" size={22} /></button>
+      <button type="button" class="album__btn album__btn--next" data-album-step="1" aria-label="Next photo"><Icon name="arrow-right" size={22} /></button>
+    </div>
+    <div class="album__thumbs" data-album-thumbs></div>
+  </dialog>
+  <script type="application/json" data-album-data set:html={JSON.stringify(albums).replace(/</g, '\\u003c')} />
 </section>
 
 <style>
+  .photo__frame {
+    position: relative;
+  }
+  .photo__open {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .photo__count {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgb(13 12 17 / 0.78);
+    color: var(--color-ivory);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Album viewer ---------- */
+  .album {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: max(0.75rem, env(safe-area-inset-top)) clamp(0.75rem, 3vw, 2rem) max(0.75rem, env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--color-green);
+    color: var(--color-ivory);
+    overscroll-behavior: contain;
+  }
+  .album[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+  .album :focus-visible {
+    outline-color: var(--color-brass-light);
+  }
+  .album__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1rem;
+  }
+  .album__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+  .album__year,
+  .album__pos {
+    color: rgb(255 255 255 / 0.72);
+    font-variant-numeric: tabular-nums;
+  }
+  .album__btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-hairline-on-green);
+    border-radius: 999px;
+    background: rgb(31 29 38 / 0.85);
+    color: var(--color-ivory);
+    cursor: pointer;
+    transition: background-color var(--dur-tap) var(--ease);
+  }
+  .album__btn:hover {
+    background: var(--color-brass);
+  }
+  .album__stage {
+    position: relative;
+    min-height: 0;
+    touch-action: pan-y;
+  }
+  .album__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.2s var(--ease);
+    user-select: none;
+  }
+  .album__img.is-loading {
+    opacity: 0.35;
+  }
+  .album__btn--prev,
+  .album__btn--next {
+    position: absolute;
+    top: calc(50% - 1.375rem);
+  }
+  .album__btn--prev {
+    left: 0;
+  }
+  .album__btn--prev :global(svg) {
+    transform: rotate(180deg);
+  }
+  .album__btn--next {
+    right: 0;
+  }
+  .album__thumbs {
+    display: flex;
+    justify-content: safe center;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.25rem;
+  }
+  .album__thumbs :global(button) {
+    flex: none;
+    width: 4.5rem;
+    height: 3.25rem;
+    border-radius: 6px;
+    overflow: hidden;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity var(--dur-tap) var(--ease);
+  }
+  .album__thumbs :global(button:hover),
+  .album__thumbs :global(button[aria-current='true']) {
+    opacity: 1;
+  }
+  .album__thumbs :global(button[aria-current='true']) {
+    outline: 2px solid var(--color-brass-light);
+    outline-offset: 1px;
+  }
+  .album__thumbs :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .gallery {
     position: relative;
     overflow: clip;
@@ -254,6 +433,98 @@ const SIZES = '(min-width: 1024px) 480px, (min-width: 768px) 46vw, 80vw';
           }
         );
       });
+    });
+  });
+</script>
+
+<script>
+  import { onPageLoad } from '../../lib/page';
+
+  type Photo = { alt: string; full: string; thumb: string; w: number; h: number };
+  type Album = { title: string; year: number; photos: Photo[] };
+
+  onPageLoad(() => {
+    const dialog = document.querySelector<HTMLDialogElement>('[data-album-viewer]');
+    const data = document.querySelector('[data-album-data]');
+    if (!dialog || !data || dialog.dataset.ready) return;
+    dialog.dataset.ready = '1';
+    const albums: Album[] = JSON.parse(data.textContent ?? '[]');
+    const $ = <T extends HTMLElement>(s: string) => dialog.querySelector<T>(s)!;
+    const img = $<HTMLImageElement>('[data-album-img]');
+    const thumbs = $('[data-album-thumbs]');
+    const stage = $('[data-album-stage]');
+    const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } | null }).__lenis;
+    let album = albums[0];
+    let at = 0;
+
+    const show = (to: number) => {
+      const n = album.photos.length;
+      at = (to + n) % n;
+      const p = album.photos[at];
+      img.classList.add('is-loading');
+      img.onload = () => img.classList.remove('is-loading');
+      img.width = p.w;
+      img.height = p.h;
+      img.src = p.full;
+      img.alt = p.alt;
+      $('[data-album-pos]').textContent = `${at + 1} / ${n}`;
+      [...thumbs.children].forEach((b, i) => (i === at ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      thumbs.children[at]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (n > 1) new Image().src = album.photos[(at + 1) % n].full; // the next one is ready
+    };
+
+    const open = (i: number) => {
+      album = albums[i];
+      $('[data-album-title]').textContent = album.title;
+      $('[data-album-year]').textContent = String(album.year);
+      thumbs.replaceChildren(
+        ...album.photos.map((p, k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', `Photo ${k + 1} of ${album.photos.length}`);
+          const t = new Image(160, 107);
+          t.src = p.thumb;
+          t.alt = '';
+          b.append(t);
+          b.addEventListener('click', () => show(k));
+          return b;
+        })
+      );
+      img.removeAttribute('src');
+      dialog.showModal();
+      lenis()?.stop();
+      document.documentElement.classList.add('has-album');
+      show(0);
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('button[data-album]').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.album))));
+    dialog.querySelectorAll<HTMLButtonElement>('[data-album-step]').forEach((b) => b.addEventListener('click', () => show(at + Number(b.dataset.albumStep))));
+    $('[data-album-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      lenis()?.start();
+      document.documentElement.classList.remove('has-album');
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1);
+      else if (e.key === 'ArrowLeft') show(at - 1);
+      else return;
+      e.preventDefault();
+    });
+    // The dark area around the photo closes the viewer; a sideways swipe steps.
+    let downX: number | null = null;
+    stage.addEventListener('pointerdown', (e) => (downX = e.clientX));
+    stage.addEventListener('pointercancel', () => (downX = null));
+    stage.addEventListener('pointerup', (e) => {
+      if (downX === null) return;
+      const dx = e.clientX - downX;
+      downX = null;
+      if ((e.target as HTMLElement).closest('button')) return;
+      if (Math.abs(dx) > 48) return show(at + (dx < 0 ? 1 : -1));
+      const r = img.getBoundingClientRect();
+      const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight) || 1;
+      const inX = Math.abs(e.clientX - (r.left + r.width / 2)) <= (img.naturalWidth * k) / 2;
+      const inY = Math.abs(e.clientY - (r.top + r.height / 2)) <= (img.naturalHeight * k) / 2;
+      if (!inX || !inY) dialog.close();
     });
   });
 </script>

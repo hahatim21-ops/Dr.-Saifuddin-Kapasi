@@ -77,10 +77,6 @@
       {
         "label": "Books",
         "href": "/books"
-      },
-      {
-        "label": "Insights",
-        "href": "/insights"
       }
     ],
     "tablet": [
@@ -91,10 +87,6 @@
       {
         "label": "Books",
         "href": "/books"
-      },
-      {
-        "label": "Insights",
-        "href": "/insights"
       }
     ],
     "menu": [
@@ -113,10 +105,6 @@
       {
         "label": "Frameworks",
         "href": "/frameworks"
-      },
-      {
-        "label": "Insights",
-        "href": "/insights"
       },
       {
         "label": "Contact",

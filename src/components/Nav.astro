@@ -4,7 +4,7 @@
  * - Top of page: transparent. After 80px: ivory, backdrop blur, hairline.
  * - The bar stays fixed at the top while scrolling (Motion v3: it never hides).
  * - Desktop (≥1024px), design v5: the name on the left, About · Speaking ·
- *   Books · Insights on the right, nothing in the centre; a shorter bar.
+ *   Books on the right, nothing in the centre; a shorter bar.
  * - Tablet (768–1023px): name + 3 links + menu button.
  * - Phone (<768px): name + menu button; full-screen menu (native <dialog>:
  *   focus is trapped, Esc closes, focus returns to the button).
@@ -107,14 +107,18 @@ const { contact } = site;
     <div class="site-menu__foot" style={`--i:${menu.length}`}>
       <InflectionLine variant="divider" draw={false} />
       <ul class="site-menu__contact" role="list">
-        <li>
-          <a href={`https://wa.me/${contact.whatsapp}`} class="contact-chip" rel="noopener" target="_blank">
-            <Icon name="whatsapp" /> WhatsApp
-          </a>
-        </li>
-        <li>
-          <a href={`mailto:${contact.email}`} class="contact-chip"><Icon name="mail" /> Email</a>
-        </li>
+        {!contact.placeholder && (
+          <>
+            <li>
+              <a href={`https://wa.me/${contact.whatsapp}`} class="contact-chip" rel="noopener" target="_blank">
+                <Icon name="whatsapp" /> WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${contact.email}`} class="contact-chip"><Icon name="mail" /> Email</a>
+            </li>
+          </>
+        )}
         <li>
           <a href={contact.linkedin} class="contact-chip" rel="noopener" target="_blank"><Icon name="linkedin" /> LinkedIn</a>
         </li>
@@ -435,7 +439,6 @@ const { contact } = site;
     arc: '/about',
     books: '/books',
     speaking: '/speaking',
-    insights: '/insights',
   };
 
   registerScene('nav', ({ reduce, desktop }) => {

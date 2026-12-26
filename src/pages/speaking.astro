@@ -20,10 +20,12 @@ const programmes = await Promise.all(
     num: String(i + 1).padStart(2, '0'),
     Content: (await render(e)).Content,
     facts: [
-      { label: labels.format, ...field(e.data.format) },
-      { label: labels.duration, ...field(e.data.duration) },
-      { label: labels.audience, ...field(e.data.audience) },
-    ],
+      { label: labels.format, raw: e.data.format },
+      { label: labels.duration, raw: e.data.duration },
+      { label: labels.audience, raw: e.data.audience },
+    ]
+      .filter((f) => f.raw)
+      .map((f) => ({ label: f.label, ...field(f.raw) })),
   }))
 );
 ---

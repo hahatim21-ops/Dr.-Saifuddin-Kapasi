@@ -34,21 +34,14 @@
     "eyebrow": "Speaking & training",
     "title": "Sessions that change how teams *work*",
     "intro": "Experiential sessions built on stories, case work and practice — from an eight-hour Productivity War Room for naval officers to a master class for founders.",
-    "labels": { "format": "Format", "duration": "Duration", "audience": "Audience" },
+    "labels": {
+      "format": "Format",
+      "duration": "Duration",
+      "audience": "Audience"
+    },
     "enquire": "Enquire about this programme",
     "enquireHref": "/contact?enquiry=training",
-    "swipeHint": "Swipe to see all five programmes",
-    "pastAudiencesLabel": "Past audiences",
-    "pastAudiences": [
-      "Indian Navy gazetted officers",
-      "Naval Dockyard officers (SIMSREE MDP)",
-      "Entrepreneurs and professionals, Kampala",
-      "Management students, SIMSREE",
-      "Students, Burhani College"
-    ],
-    "cta": "Invite me to speak",
-    "allLink": "All programmes in detail",
-    "allHref": "/speaking"
+    "swipeHint": "Swipe to see all five programmes"
   },
   "gallery": {
     "eyebrow": "In the room",
@@ -58,9 +51,11 @@
   },
   "testimonials": {
     "eyebrow": "What people say",
-    "title": "In the words of those who worked *with* him",
-    "carouselLabel": "Testimonials",
-    "placeholderLabel": "Placeholder — wording and permission to confirm"
+    "title": "What it's like to *work with* him",
+    "note": "Summarised from their LinkedIn recommendations.",
+    "link": "Read them in full",
+    "linkHref": "https://www.linkedin.com/in/saifuddinkapasi/details/recommendations/",
+    "carouselLabel": "Recommendations from colleagues"
   },
   "achievements": {
     "eyebrow": "Achievements & recognition",
@@ -71,13 +66,6 @@
     "seeAll": "See all achievements",
     "seeAllHref": "/about/#recognition",
     "swipeHint": "Swipe for more · tap to view"
-  },
-  "insights": {
-    "eyebrow": "Insights",
-    "title": "Notes from the *field*",
-    "intro": "Short reflections on customers, ventures and the institutions that outlast them.",
-    "all": "All insights",
-    "allHref": "/insights"
   },
   "contact": {
     "eyebrow": "Contact",
@@ -101,10 +89,11 @@
       "submit": "Send message",
       "sending": "Sending…",
       "success": "Thank you — your message is on its way.",
-      "error": "Sorry, the message couldn't be sent. Please try again, or email directly:",
+      "error": "Sorry, the message couldn't be sent. Please try again in a moment.",
       "notConnected": "The form isn't connected yet (Web3Forms key needed), so nothing was sent.",
       "subject": "New enquiry from saifuddinkapasi.in"
-    }
+    },
+    "message_linkedin": "Message on LinkedIn"
   },
   "pillars": {
     "eyebrow": "Focus areas",

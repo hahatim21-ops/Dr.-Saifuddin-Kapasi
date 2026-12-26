@@ -296,11 +296,11 @@ const frameworks = (await getCollection('frameworks')).sort((a, b) => a.data.ord
   /* Desktop pinned stepping (class set by the scene): the lit stage is full
      strength, the others recede; only opacity and transform change. */
   .fw.is-stepping .fw-stage {
-    opacity: 0.32;
+    opacity: 0.65; /* recedes, but still readable */
     transition: opacity 0.35s var(--ease-ui);
   }
   .fw.is-stepping .fw-stage.is-done {
-    opacity: 0.6;
+    opacity: 0.88;
   }
   .fw.is-stepping .fw-stage.is-lit {
     opacity: 1;

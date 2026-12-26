@@ -82,16 +82,3 @@ export function bookSchema(book: CollectionEntry<'books'>, url: string, coverUrl
   };
 }
 
-export function articleSchema(article: CollectionEntry<'insights'>, url: string) {
-  const d = article.data;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: d.title,
-    description: d.summary,
-    datePublished: d.date.toISOString().slice(0, 10),
-    url,
-    author: { '@id': PERSON_ID, '@type': 'Person', name: 'Saifuddin Kapasi' },
-    inLanguage: 'en-IN',
-  };
-}

@@ -115,15 +115,16 @@ const id = book.id;
         {d.placeholder && <p class="mt-3"><span class="placeholder-tag">Placeholder synopsis</span></p>}
         <div class="prose-body mt-6" data-reveal><Content /></div>
       </div>
-      <div>
-        <h3 class="bk-sub">{p.contents}</h3>
-        <p class="mt-6 text-stone" data-reveal>
-          {p.contentsPlaceholder} <span class="placeholder-tag ml-1">Placeholder</span>
-        </p>
-        <p class="mt-8" data-reveal>
-          <span class="placeholder-tag">{p.samplePlaceholder}</span>
-        </p>
-      </div>
+      {
+        d.contents.length > 0 && (
+          <div>
+            <h3 class="bk-sub">{p.contents}</h3>
+            <ol class="bk-stages mt-6" data-reveal>
+              {d.contents.map((c) => <li>{c}</li>)}
+            </ol>
+          </div>
+        )
+      }
     </div>
 
     {
@@ -256,6 +257,19 @@ const id = book.id;
     line-height: 1.15;
   }
 
+  .bk-stages {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 0;
+    padding-left: 1.4rem;
+    list-style: decimal;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  .bk-stages li::marker {
+    color: var(--color-brass);
+  }
   .bk-quote {
     margin-top: clamp(3rem, 5vw, 4.5rem);
     max-width: 48rem;

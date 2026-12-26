@@ -21,6 +21,7 @@ const books = defineCollection({
         .object({ text: z.string(), author: z.string(), role: z.string().optional(), placeholder })
         .optional(),
       excerpt: z.string().optional(),
+      contents: z.array(z.string()).default([]), // stages or chapters, only when confirmed
       buyLinks: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       cover: image().optional(),
       coverAlt: z.string(),
@@ -36,21 +37,11 @@ const programmes = defineCollection({
     title: z.string(),
     order: z.number(),
     summary: z.string(),
-    format: z.string(),
-    duration: z.string(),
-    audience: z.string(),
+    /** Only confirmed facts; a missing one is simply not shown. */
+    format: z.string().optional(),
+    duration: z.string().optional(),
+    audience: z.string().optional(),
     outcomes: z.array(z.string()).default([]),
-    placeholder,
-  }),
-});
-
-const insights = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    summary: z.string(),
-    sourceUrl: z.string().optional(),
     placeholder,
   }),
 });
@@ -116,16 +107,14 @@ const frameworks = defineCollection({
   }),
 });
 
+/** Short summaries, in our words, of public LinkedIn recommendations (not quotes). */
 const testimonials = defineCollection({
   loader: file('src/content/testimonials.json'),
   schema: z.object({
     id: z.string(),
-    quote: z.string(),
+    summary: z.string(),
     name: z.string(),
     role: z.string(),
-    /** Must be true before the quote is published with the person's name. */
-    permission: z.boolean().default(false),
-    placeholder,
   }),
 });
 
@@ -179,6 +168,8 @@ const gallery = defineCollection({
       year: z.number(),
       alt: z.string(),
       image: image().optional(),
+      /** The rest of the album, shown in the viewer after the first photo. */
+      more: z.array(z.object({ image: image(), alt: z.string() })).default([]),
       consent: z.boolean().default(false), // people shown have agreed
       order: z.number(),
       placeholder,
@@ -188,7 +179,6 @@ const gallery = defineCollection({
 export const collections = {
   books,
   programmes,
-  insights,
   timeline,
   chapters,
   pillars,

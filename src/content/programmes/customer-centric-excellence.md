@@ -2,9 +2,8 @@
 title: Customer-Centric Excellence
 order: 3
 summary: From Beyond Satisfaction — building a culture that earns loyalty, value and advocacy.
-format: "PLACEHOLDER — e.g. Workshop or keynote"
-duration: "PLACEHOLDER"
-audience: "PLACEHOLDER — e.g. Leadership and customer-facing teams"
-outcomes: []
-placeholder: true
+format: Workshop
+audience: Coordinators and customer-facing teams
+placeholder: false
 ---
+Run in 2024 for the coordinators of a community programme.

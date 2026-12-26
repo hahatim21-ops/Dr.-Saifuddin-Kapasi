@@ -72,33 +72,43 @@ const displayParts = t.display
       <!-- Direct lines: first on phones -->
       <aside class="contact__direct" aria-labelledby="contact-direct" data-reveal>
         <DirectTag id="contact-direct" class="contact__direct-title">{t.directTitle}</DirectTag>
-        <div class="contact__quick">
-          <a href={tel} class="btn btn-primary">
-            <Icon name="phone" /> {t.call}
-          </a>
-          <a href={`https://wa.me/${c.whatsapp}`} class="btn btn-secondary" rel="noopener" target="_blank">
-            <Icon name="whatsapp" /> {t.whatsapp}
-          </a>
-        </div>
-        <ul class="contact__lines" role="list">
-          <li>
-            <a href={`mailto:${c.email}`} class="contact__line">
-              <Icon name="mail" /><span><span class="sr-only">{t.email}: </span>{c.email}</span>
+        {/* Shown only once the real phone, WhatsApp and email are in site.json. */}
+        {c.placeholder ? (
+          <div class="contact__quick">
+            <a href={c.linkedin} class="btn btn-primary" rel="noopener" target="_blank">
+              <Icon name="linkedin" /> {t.message_linkedin}
             </a>
-          </li>
-          <li>
-            <a href={c.linkedin} class="contact__line" rel="noopener" target="_blank">
-              <Icon name="linkedin" /><span>{t.linkedin}</span>
-            </a>
-          </li>
-        </ul>
+          </div>
+        ) : (
+          <>
+            <div class="contact__quick">
+              <a href={tel} class="btn btn-primary">
+                <Icon name="phone" /> {t.call}
+              </a>
+              <a href={`https://wa.me/${c.whatsapp}`} class="btn btn-secondary" rel="noopener" target="_blank">
+                <Icon name="whatsapp" /> {t.whatsapp}
+              </a>
+            </div>
+            <ul class="contact__lines" role="list">
+              <li>
+                <a href={`mailto:${c.email}`} class="contact__line">
+                  <Icon name="mail" /><span><span class="sr-only">{t.email}: </span>{c.email}</span>
+                </a>
+              </li>
+              <li>
+                <a href={c.linkedin} class="contact__line" rel="noopener" target="_blank">
+                  <Icon name="linkedin" /><span>{t.linkedin}</span>
+                </a>
+              </li>
+            </ul>
+          </>
+        )}
         <p class="contact__note">{c.location}<br />{c.responseTime}</p>
         {map && (
           <p class="contact__map">
             <a href={map.href} class="link-grow-line" rel="noopener" target="_blank">{map.label} <span aria-hidden="true">↗</span></a>
           </p>
         )}
-        {c.placeholder && <span class="placeholder-tag">Placeholder contact details</span>}
       </aside>
 
       <!-- Form -->
@@ -170,7 +180,7 @@ const displayParts = t.display
           data-status
           data-success={f.success + ' ' + c.responseTime}
           data-error={f.error}
-          data-email={c.email}
+          data-email={c.placeholder ? '' : c.email}
           data-not-connected={f.notConnected}
         >
         </p>
@@ -514,7 +524,7 @@ const displayParts = t.display
     const say = (text: string, tone: 'ok' | 'error' = 'ok', withEmail = false) => {
       status.dataset.tone = tone;
       status.textContent = text + (withEmail ? ' ' : '');
-      if (withEmail) {
+      if (withEmail && status.dataset.email) {
         const a = document.createElement('a');
         a.href = `mailto:${status.dataset.email}`;
         a.textContent = status.dataset.email ?? '';

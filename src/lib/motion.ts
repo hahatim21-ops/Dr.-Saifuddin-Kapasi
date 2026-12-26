@@ -31,8 +31,6 @@
  *             screens per card) in a CSS-sticky stage.
  *   Gallery   Onda's "studio" deal: photos rise into a stack (scale 0.66,
  *             tilted) and are dealt out to their places (scrub, ease-out).
- *   Insights  Onda's "journal": sticky frame of typographic covers, each
- *             opened by a clip-path circle 0% → 75% as its row arrives.
  *   Contact   Onda's "contact": the line scales 0.82 → 1 and gains weight by
  *             a 600 → 700 crossfade (no variable font); the brass triangle
  *             full stop drops in last.

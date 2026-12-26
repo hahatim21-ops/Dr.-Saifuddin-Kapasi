@@ -1,29 +1,24 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import gsap from 'gsap';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-
-// Same GSAP instance as the engine (src/lib/scroll.ts); registering twice is a no-op.
-gsap.registerPlugin(DrawSVGPlugin);
 import { GS, TESTIMONIAL_INTERVAL } from '../lib/motion';
 
 export type Quote = {
   id: string;
-  quote: string;
+  /** A short summary in our words, not a quotation. */
+  summary: string;
   name: string;
   role: string;
-  placeholder: boolean;
 };
 
 interface Props {
   quotes: Quote[];
   label: string;
-  placeholderLabel: string;
 }
 
 /**
  * One large centred quote at a time, crossfading (700ms, opacity only) every 8s.
  * Motion v3: each new quote fades up (Tier 2),
- * a big brass quote mark draws itself, and a thin ring around the pause button
+ * and a thin ring around the pause button
  * shows the 8s timer (the ring's CSS animation *is* the timer, so pausing
  * freezes both together).
  * The only looping motion on the site, so it is careful:
@@ -35,7 +30,7 @@ interface Props {
  * - all quotes share one grid cell, so the block never changes height.
  * Screen readers: announcements are off while rotating, polite once paused.
  */
-export default function Testimonials({ quotes, label, placeholderLabel }: Props) {
+export default function Testimonials({ quotes, label }: Props) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false); // user pressed pause
   const [hovering, setHovering] = useState(false);
@@ -72,19 +67,10 @@ export default function Testimonials({ quotes, label, placeholderLabel }: Props)
 
   // Each new quote: lines rise out of masks; the quote mark draws itself.
   const stage = useRef<HTMLDivElement>(null);
-  const mark = useRef<SVGSVGElement>(null);
   useEffect(() => {
     if (!seen || reduce) return;
-    const p = stage.current?.querySelectorAll<HTMLElement>('.tq__quote p')[index];
-    const paths = mark.current?.querySelectorAll('path');
+    const p = stage.current?.querySelectorAll<HTMLElement>('.tq__quote')[index];
     const tl = gsap.timeline();
-    if (paths?.length) {
-      tl.fromTo(paths, { drawSVG: '0%', fillOpacity: 0 }, { drawSVG: '100%', duration: 0.9, ease: 'power2.inOut', stagger: 0.12 }, 0).to(
-        paths,
-        { fillOpacity: 1, duration: 0.5, ease: 'power1.out' },
-        0.7
-      );
-    }
     // Motion v3 (Tier 2): the new quote fades up — line splits are for headings.
     if (p) tl.from(p, { opacity: 0, y: 16, duration: GS.dur.body, ease: GS.ease.reveal, clearProps: 'opacity,transform' }, 0.1);
     return () => {
@@ -116,10 +102,6 @@ export default function Testimonials({ quotes, label, placeholderLabel }: Props)
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false);
       }}
     >
-      <svg ref={mark} className="tq__mark" viewBox="0 0 92 64" aria-hidden="true" focusable="false">
-        <path d="M30 6 C16 13 7 25 7 40 C7 51 13 58 22 58 C30 58 36 52 36 44 C36 36 30 31 23 31 C20 31 18 32 17 33 C18 24 24 16 33 11 Z" />
-        <path d="M76 6 C62 13 53 25 53 40 C53 51 59 58 68 58 C76 58 82 52 82 44 C82 36 76 31 69 31 C66 31 64 32 63 33 C64 24 70 16 79 11 Z" />
-      </svg>
       <div
         ref={stage}
         className="tq__stage"
@@ -140,13 +122,10 @@ export default function Testimonials({ quotes, label, placeholderLabel }: Props)
               aria-hidden={!active}
               style={reduce ? { transition: 'none' } : undefined}
             >
-              <blockquote className="tq__quote">
-                <p>{q.quote}</p>
-              </blockquote>
+              <p className="tq__quote">{q.summary}</p>
               <figcaption className="tq__by">
                 <span className="tq__name">{q.name}</span>
                 <span className="tq__role">{q.role}</span>
-                {q.placeholder && <span className="placeholder-tag">{placeholderLabel}</span>}
               </figcaption>
             </figure>
           );

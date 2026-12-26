@@ -305,6 +305,19 @@ Brief: MOTION_V4_PROMPT.md — Onda studio template's motion (not its look), reb
   Observation, Business Communication at SIMSREE). Confirm, or swap for solo shots
 - [ ] LinkedIn copies are 1280px at most; replace with the originals if he has them
 
+## Content filled in and still needed (December 2026)
+
+- [ ] **Contact details**: the phone, WhatsApp and email in `src/data/site.json` are dummies, so they are hidden everywhere
+  (LinkedIn is shown instead). Add the real ones, then set `contact.placeholder` to `false`: the Call, WhatsApp and Email
+  buttons and the phone dock come back
+- [ ] **Contact form**: needs a Web3Forms key (`PUBLIC_WEB3FORMS_KEY`); without it no message is sent
+- [x] "What people say": five short summaries, in our words, of public LinkedIn recommendations, labelled and linked.
+  To use exact quotes, get each person's OK and paste their text
+- [x] Books, programmes, honours and the long bio are written from his posts and profile. Dr. Kapasi should read them once
+- [ ] Unknown, so not shown: publishers, book excerpt, a Beyond Satisfaction review, durations of four programmes
+- [x] Gallery: each photo opens its album (20 photos in 6 albums). Consent still open: group photos show participants
+- [x] Insights removed (section, page, nav, three placeholder articles); /insights goes to the home page
+
 ## Temporary build scaffolding (remove in later stages)
 
 - [ ] Delete `src/pages/style-test.astro` before launch (noindex and out of the sitemap, but still public)

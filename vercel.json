@@ -43,6 +43,26 @@
       "source": "/books/beyond-satisfaction/",
       "destination": "/books/#beyond-satisfaction",
       "permanent": true
+    },
+    {
+      "source": "/insights",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/:slug/",
+      "destination": "/",
+      "permanent": false
     }
   ],
   "trailingSlash": true,

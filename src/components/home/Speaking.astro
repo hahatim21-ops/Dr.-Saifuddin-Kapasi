@@ -8,7 +8,6 @@
  *   dragged. Cards stay keyboard-focusable: focusing one scrolls it into view.
  * - Phones/tablets (and JS off, reduced motion): a native scroll-snap swipe row
  *   (the page itself never scrolls sideways), plus the counter.
- * Then a "Past audiences" line and the invitation button.
  *
  * Motion v4 (from Onda's "Selected work"): the stage sits on a green plate.
  * On desktop the plate grows from a rounded inset to full width as the
@@ -18,7 +17,6 @@
 import { getCollection } from 'astro:content';
 import home from '../../data/home.json';
 import site from '../../data/site.json';
-import { field } from '../../lib/placeholder';
 import Icon from '../Icon.astro';
 import SectionHeader from '../SectionHeader.astro';
 
@@ -30,11 +28,6 @@ const programmes = (await getCollection('programmes'))
     num: String(i + 1).padStart(2, '0'),
     title: p.data.title,
     summary: p.data.summary,
-    facts: [
-      { label: t.labels.format, ...field(p.data.format) },
-      { label: t.labels.duration, ...field(p.data.duration) },
-      { label: t.labels.audience, ...field(p.data.audience) },
-    ],
     href: `${t.enquireHref}&programme=${p.id}`,
   }));
 const total = String(programmes.length).padStart(2, '0');
@@ -72,18 +65,11 @@ const total = String(programmes.length).padStart(2, '0');
     </div>
   </div>
 
-  <div class="container-content">
-    <div class="speaking__foot" data-reveal>
-      <div class="speaking__actions">
-        <a href={t.allHref} class="btn btn-secondary">{t.allLink}</a>
-      </div>
-    </div>
-  </div>
 </section>
 
 <style>
   .speaking {
-    padding-block: var(--section-space);
+    padding-top: var(--section-space); /* nothing follows the plate */
   }
   /* Onda's plate: the stage is a green band with ivory cards on it. */
   .speaking__stage {
@@ -274,41 +260,6 @@ const total = String(programmes.length).padStart(2, '0');
     transform-origin: left center;
   }
 
-  /* ---------- Foot ---------- */
-  .speaking__foot {
-    display: grid;
-    gap: 2rem;
-    margin-top: clamp(2.5rem, 5vw, 4rem);
-  }
-  @media (min-width: 1024px) {
-    .speaking__foot {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-    }
-  }
-  .speaking__past {
-    max-width: 60rem;
-    color: var(--color-stone);
-  }
-  .speaking__past-label {
-    font-weight: 600;
-    color: var(--color-ink);
-    margin-right: 0.4rem;
-  }
-  .speaking__aud:not(:last-child)::after {
-    content: '·';
-    margin-inline: 0.5rem;
-  }
-  .speaking__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  @media (max-width: 639.98px) {
-    .speaking__actions > * {
-      flex: 1 1 100%;
-    }
-  }
 </style>
 
 <script>

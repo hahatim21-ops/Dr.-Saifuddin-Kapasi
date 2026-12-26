@@ -1,7 +1,7 @@
 [
-  { "id": "t1", "quote": "PLACEHOLDER — quote from his manager of about fifteen years at Vodafone, on staying calm and quietly assertive in the toughest situations.", "name": "Sambasivam Hariharan", "role": "Former manager, Vodafone", "permission": false, "placeholder": true },
-  { "id": "t2", "quote": "PLACEHOLDER — quote from a senior Vodafone leader on customer centricity combined with risk management.", "name": "Name to confirm", "role": "Role, Vodafone", "permission": false, "placeholder": true },
-  { "id": "t3", "quote": "PLACEHOLDER — quote from a colleague on his process orientation: connecting input to output.", "name": "Name to confirm", "role": "Role, organisation", "permission": false, "placeholder": true },
-  { "id": "t4", "quote": "PLACEHOLDER — a line from the Beyond Ideas foreword.", "name": "Ishmeet Singh", "role": "Foreword, Beyond Ideas", "permission": false, "placeholder": true },
-  { "id": "t5", "quote": "PLACEHOLDER — a reader's review of Beyond Satisfaction (hype-free, clean visual models, execution-first).", "name": "Reader name", "role": "Reader", "permission": false, "placeholder": true }
+  {"id": "r1-hariharan", "summary": "After some fifteen years as his manager, he describes someone who stayed cheerful under pressure, adapted as the business changed, and disagreed without confrontation.", "name": "Sambasivam Hariharan", "role": "His manager at Vodafone"},
+  {"id": "r2-sood", "summary": "Mentored him as part of the leadership team and saw a determined, process-minded leader who brought new ideas to the customer journey.", "name": "Sunil Sood", "role": "Director, Vodafone Idea"},
+  {"id": "r3-adya", "summary": "Credits him with keeping collections in Mumbai under control while coaching his people and balancing customer focus with risk.", "name": "Rohit Adya", "role": "Senior colleague, Vodafone Mumbai"},
+  {"id": "r4-agarwal", "summary": "Found him dependable and even-handed, with independent judgement based on facts and a sure grasp of credit risk.", "name": "Arvind Agarwal", "role": "Former manager; Group CFO, PayU India"},
+  {"id": "r5-singh", "summary": "Recommends Beyond Ideas as a practical guide, strong on execution, for senior executives building new ventures.", "name": "Bhuvanesh Pratap Singh", "role": "Senior colleague and reader"}
 ]
