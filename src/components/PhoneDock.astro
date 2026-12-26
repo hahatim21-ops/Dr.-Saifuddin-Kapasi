@@ -13,14 +13,13 @@ const { contact } = site;
 ---
 
 <div class="dock" data-dock inert>
-  <a
-    href={`https://wa.me/${contact.whatsapp}`}
-    class="dock__icon"
-    rel="noopener"
-    target="_blank"
-    aria-label="Message on WhatsApp"
-  >
-    <Icon name="whatsapp" size={22} />
+  {contact.whatsapp && (
+    <a href={`https://wa.me/${contact.whatsapp}`} class="dock__icon" rel="noopener" target="_blank" aria-label="Message on WhatsApp">
+      <Icon name="whatsapp" size={22} />
+    </a>
+  )}
+  <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="btn btn-primary dock__cta">
+    <Icon name="phone" size={18} /> Call
   </a>
 </div>
 

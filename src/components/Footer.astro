@@ -70,23 +70,33 @@ const signOffText = `${first} ${second
       <div>
         <p class="eyebrow" id="footer-contact">Get in touch</p>
         <ul class="footer-list" role="list" aria-labelledby="footer-contact">
-          {!contact.placeholder && (
-            <>
-              <li>
-                <a href={`mailto:${contact.email}`} class="footer-link footer-link--icon">
-                  <Icon name="mail" /><span class="link-grow-line">Email</span>
-                </a>
-              </li>
-              <li>
-                <a href={`https://wa.me/${contact.whatsapp}`} class="footer-link footer-link--icon" rel="noopener" target="_blank">
-                  <Icon name="whatsapp" /><span class="link-grow-line">WhatsApp</span>
-                </a>
-              </li>
-            </>
+          <li>
+            <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="footer-link footer-link--icon">
+              <Icon name="phone" /><span class="link-grow-line">{contact.phone}</span>
+            </a>
+          </li>
+          {contact.email && (
+          <li>
+            <a href={`mailto:${contact.email}`} class="footer-link footer-link--icon">
+              <Icon name="mail" /><span class="link-grow-line">Email</span>
+            </a>
+          </li>
+          )}
+          {contact.whatsapp && (
+          <li>
+            <a href={`https://wa.me/${contact.whatsapp}`} class="footer-link footer-link--icon" rel="noopener" target="_blank">
+              <Icon name="whatsapp" /><span class="link-grow-line">WhatsApp</span>
+            </a>
+          </li>
           )}
           <li>
             <a href={contact.linkedin} class="footer-link footer-link--icon" rel="noopener" target="_blank">
               <Icon name="linkedin" /><span class="link-grow-line">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href={contact.instagram} class="footer-link footer-link--icon" rel="noopener" target="_blank">
+              <Icon name="instagram" /><span class="link-grow-line">Instagram</span>
             </a>
           </li>
           <li class="pt-2 text-small text-brass-light">{contact.location}</li>

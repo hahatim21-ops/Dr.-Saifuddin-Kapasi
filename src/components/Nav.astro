@@ -107,20 +107,24 @@ const { contact } = site;
     <div class="site-menu__foot" style={`--i:${menu.length}`}>
       <InflectionLine variant="divider" draw={false} />
       <ul class="site-menu__contact" role="list">
-        {!contact.placeholder && (
-          <>
-            <li>
-              <a href={`https://wa.me/${contact.whatsapp}`} class="contact-chip" rel="noopener" target="_blank">
-                <Icon name="whatsapp" /> WhatsApp
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${contact.email}`} class="contact-chip"><Icon name="mail" /> Email</a>
-            </li>
-          </>
+        <li>
+          <a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`} class="contact-chip"><Icon name="phone" /> Call</a>
+        </li>
+        {contact.whatsapp && (
+        <li>
+          <a href={`https://wa.me/${contact.whatsapp}`} class="contact-chip" rel="noopener" target="_blank"><Icon name="whatsapp" /> WhatsApp</a>
+        </li>
+        )}
+        {contact.email && (
+        <li>
+          <a href={`mailto:${contact.email}`} class="contact-chip"><Icon name="mail" /> Email</a>
+        </li>
         )}
         <li>
           <a href={contact.linkedin} class="contact-chip" rel="noopener" target="_blank"><Icon name="linkedin" /> LinkedIn</a>
+        </li>
+        <li>
+          <a href={contact.instagram} class="contact-chip" rel="noopener" target="_blank"><Icon name="instagram" /> Instagram</a>
         </li>
       </ul>
     </div>

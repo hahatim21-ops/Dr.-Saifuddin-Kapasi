@@ -103,7 +103,7 @@ const ogIsDefault = ogImage === '/og.jpg';
     <Nav intro={navIntro} />
     <slot />
     <Footer />
-    {dock && !site.contact.placeholder && <PhoneDock />}
+    {dock && <PhoneDock />}
 
     <PrismTraveller />
     <!-- Page-transition curtain (persists across pages; see src/lib/transition.ts) -->

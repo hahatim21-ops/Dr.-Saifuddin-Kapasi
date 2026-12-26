@@ -21,7 +21,8 @@ export function personSchema(portraitUrl?: string) {
     jobTitle: ['Director, Inflection Point', 'Visiting Faculty'],
     url: ORIGIN,
     ...(portraitUrl ? { image: portraitUrl } : {}),
-    sameAs: [site.contact.linkedin],
+    sameAs: [site.contact.linkedin, site.contact.instagram],
+    telephone: site.contact.phone,
     address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
     worksFor: [
       { '@type': 'Organization', name: 'Inflection Point' },

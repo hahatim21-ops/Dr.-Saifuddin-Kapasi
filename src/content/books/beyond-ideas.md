@@ -3,6 +3,13 @@ title: Beyond
 titleAccent: Ideas
 subtitle: Lead to Impact — a practical guide to entrepreneurship, innovation and venture leadership
 status: new-release
+published: 2026-03-27
+publisher: BlueRose Publishers
+press:
+  - label: Author interview
+    url: "https://www.instagram.com/thesubduedwords/p/DZUy4xYmRec/"
+  - label: Video review
+    url: "https://www.instagram.com/thesubduedwords/reel/DZDHipFNhDy/"
 pitch: "Ideas are easy. Impact is earned. A four-stage path — Discover, Design, Deliver, Evolve — for founders and intrapreneurs who want their ventures to last."
 quote:
   text: "This book does not merely inform; it empowers."

@@ -72,37 +72,41 @@ const displayParts = t.display
       <!-- Direct lines: first on phones -->
       <aside class="contact__direct" aria-labelledby="contact-direct" data-reveal>
         <DirectTag id="contact-direct" class="contact__direct-title">{t.directTitle}</DirectTag>
-        {/* Shown only once the real phone, WhatsApp and email are in site.json. */}
-        {c.placeholder ? (
-          <div class="contact__quick">
-            <a href={c.linkedin} class="btn btn-primary" rel="noopener" target="_blank">
-              <Icon name="linkedin" /> {t.message_linkedin}
+        {/* Each detail shows only when it is filled in (site.json → contact). */}
+        <div class="contact__quick">
+          <a href={tel} class="btn btn-primary">
+            <Icon name="phone" /> {t.call}
+          </a>
+          {c.whatsapp && (
+            <a href={`https://wa.me/${c.whatsapp}`} class="btn btn-secondary" rel="noopener" target="_blank">
+              <Icon name="whatsapp" /> {t.whatsapp}
             </a>
-          </div>
-        ) : (
-          <>
-            <div class="contact__quick">
-              <a href={tel} class="btn btn-primary">
-                <Icon name="phone" /> {t.call}
+          )}
+        </div>
+        <ul class="contact__lines" role="list">
+          <li>
+            <a href={tel} class="contact__line">
+              <Icon name="phone" /><span>{c.phone}</span>
+            </a>
+          </li>
+          {c.email && (
+            <li>
+              <a href={`mailto:${c.email}`} class="contact__line">
+                <Icon name="mail" /><span><span class="sr-only">{t.email}: </span>{c.email}</span>
               </a>
-              <a href={`https://wa.me/${c.whatsapp}`} class="btn btn-secondary" rel="noopener" target="_blank">
-                <Icon name="whatsapp" /> {t.whatsapp}
-              </a>
-            </div>
-            <ul class="contact__lines" role="list">
-              <li>
-                <a href={`mailto:${c.email}`} class="contact__line">
-                  <Icon name="mail" /><span><span class="sr-only">{t.email}: </span>{c.email}</span>
-                </a>
-              </li>
-              <li>
-                <a href={c.linkedin} class="contact__line" rel="noopener" target="_blank">
-                  <Icon name="linkedin" /><span>{t.linkedin}</span>
-                </a>
-              </li>
-            </ul>
-          </>
-        )}
+            </li>
+          )}
+          <li>
+            <a href={c.linkedin} class="contact__line" rel="noopener" target="_blank">
+              <Icon name="linkedin" /><span>{t.linkedin}</span>
+            </a>
+          </li>
+          <li>
+            <a href={c.instagram} class="contact__line" rel="noopener" target="_blank">
+              <Icon name="instagram" /><span>{t.instagram}</span>
+            </a>
+          </li>
+        </ul>
         <p class="contact__note">{c.location}<br />{c.responseTime}</p>
         {map && (
           <p class="contact__map">
@@ -180,7 +184,7 @@ const displayParts = t.display
           data-status
           data-success={f.success + ' ' + c.responseTime}
           data-error={f.error}
-          data-email={c.placeholder ? '' : c.email}
+          data-email={c.email}
           data-not-connected={f.notConnected}
         >
         </p>

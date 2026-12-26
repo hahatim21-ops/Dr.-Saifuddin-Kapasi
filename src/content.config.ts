@@ -23,6 +23,8 @@ const books = defineCollection({
       excerpt: z.string().optional(),
       contents: z.array(z.string()).default([]), // stages or chapters, only when confirmed
       buyLinks: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+      /** Interviews and reviews elsewhere. */
+      press: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
       cover: image().optional(),
       coverAlt: z.string(),
       sampleChapter: z.string().optional(),

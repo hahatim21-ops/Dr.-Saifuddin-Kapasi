@@ -300,21 +300,23 @@ Brief: MOTION_V4_PROMPT.md — Onda studio template's motion (not its look), reb
 - [x] Added from his posts: Royal Fellow of SIFR (23 July 2025); Special Chief Guest, International Grand Conferment
   Ceremony, Navi Mumbai (28 November 2026). Removed: "Receiving the Global Eminence Award" (that ceremony was online)
 - [ ] No photo yet, so not on the wall: Kampala chief guest (every photo shows Dr. Mansoor Nadir: needs consent),
-  Hall of Fame Magazine, IFEEL chairman
+  IFEEL chairman
 - [ ] Consent: other people are recognisable in three gallery photos (Productivity Management at SIMSREE, The Power of
   Observation, Business Communication at SIMSREE). Confirm, or swap for solo shots
 - [ ] LinkedIn copies are 1280px at most; replace with the originals if he has them
 
 ## Content filled in and still needed (December 2026)
 
-- [ ] **Contact details**: the phone, WhatsApp and email in `src/data/site.json` are dummies, so they are hidden everywhere
-  (LinkedIn is shown instead). Add the real ones, then set `contact.placeholder` to `false`: the Call, WhatsApp and Email
-  buttons and the phone dock come back
+- [x] Mobile number added (+91 70452 53786): Call button, contact list, footer, menu and phone dock
+- [ ] WhatsApp and email: empty in `src/data/site.json` → `contact`, so not shown. Fill either one in and it appears
+  everywhere (WhatsApp as digits only, e.g. 917045253786)
+- [x] From his Instagram: Hall of Fame cover, Guest of Honour 2025, BlueRose as publisher, interview and review links,
+  his Online Overseas Education Consultancy role. Family and personal posts were left out
 - [ ] **Contact form**: needs a Web3Forms key (`PUBLIC_WEB3FORMS_KEY`); without it no message is sent
 - [x] "What people say": five short summaries, in our words, of public LinkedIn recommendations, labelled and linked.
   To use exact quotes, get each person's OK and paste their text
 - [x] Books, programmes, honours and the long bio are written from his posts and profile. Dr. Kapasi should read them once
-- [ ] Unknown, so not shown: publishers, book excerpt, a Beyond Satisfaction review, durations of four programmes
+- [ ] Unknown, so not shown: book excerpt, a Beyond Satisfaction review, durations of four programmes
 - [x] Gallery: each photo opens its album (20 photos in 6 albums). Consent still open: group photos show participants
 - [x] Insights removed (section, page, nav, three placeholder articles); /insights goes to the home page
 

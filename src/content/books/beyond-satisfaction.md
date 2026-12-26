@@ -3,6 +3,7 @@ title: Beyond
 titleAccent: Satisfaction
 subtitle: "A Journey to Customer Centric Excellence — Customer at the Core: A Practical Guide to Building Loyalty, Value, and Advocacy"
 status: published
+publisher: BlueRose Publishers
 published: 2025-10-14
 isbn: "9789373107042"
 pitch: "Customer experience is a culture, not a department. A practical guide for leaders who want to move beyond chasing scores to building trust that lasts."

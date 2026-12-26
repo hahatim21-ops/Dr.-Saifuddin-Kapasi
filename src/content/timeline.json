@@ -9,5 +9,6 @@
   { "id": "inflection-point", "chapter": "ventures", "years": "2023 – now", "startYear": 2023, "role": "Director", "organisation": "Inflection Point, South Mumbai", "note": "His advisory practice — Pioneering Possibilities. Redefining Results.", "current": true },
   { "id": "beyond-satisfaction", "chapter": "ventures", "years": "2025", "startYear": 2025, "role": "Author", "organisation": "Beyond Satisfaction" },
   { "id": "beyond-ideas", "chapter": "ventures", "years": "2026", "startYear": 2026, "role": "Author", "organisation": "Beyond Ideas — Lead to Impact" },
-  { "id": "kampala", "chapter": "institutions", "years": "2026", "startYear": 2026, "role": "Chief Guest", "organisation": "Kennedy University, Kampala", "note": "Conferred an honorary doctorate on behalf of the university, and led a Growth Mindset Master Class for entrepreneurs and professionals." }
+  { "id": "kampala", "chapter": "institutions", "years": "2026", "startYear": 2026, "role": "Chief Guest", "organisation": "Kennedy University, Kampala", "note": "Conferred an honorary doctorate on behalf of the university, and led a Growth Mindset Master Class for entrepreneurs and professionals." },
+  { "id": "ooec", "chapter": "institutions", "years": "2026 – now", "startYear": 2026, "role": "Associate Director, Strategic Partnership and Development", "organisation": "Online Overseas Education Consultancy", "note": "Also a representative of Kennedy University.", "current": true }
 ]
