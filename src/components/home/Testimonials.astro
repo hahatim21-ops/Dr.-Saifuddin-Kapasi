@@ -36,7 +36,8 @@ const a = home.achievements;
 // Motion v3: the three newest featured frames (the full wall is on /about#recognition).
 const recent = await toAchievements(
   (await getCollection('achievements'))
-    .filter((x) => x.data.featured)
+    // Only entries with a photo can hang on the wall, so pick the newest of those.
+    .filter((x) => x.data.featured && x.data.image)
     .sort((x, y) => y.data.date.getTime() - x.data.date.getTime())
     .slice(0, 3)
 );

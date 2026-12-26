@@ -213,6 +213,7 @@ export default function AchievementLightbox({
         <div className="aw-filters" role="group" aria-label={filterLabel}>
           {filters.map((f) => {
             const count = f.value === 'all' ? items.length : items.filter((a) => a.kind === f.value).length;
+            if (count === 0) return null; // no photo of this kind yet
             return (
               <button
                 key={f.value}

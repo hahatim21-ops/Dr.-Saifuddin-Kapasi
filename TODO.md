@@ -293,6 +293,18 @@ Brief: MOTION_V4_PROMPT.md — Onda studio template's motion (not its look), reb
 - [ ] Re-measure fps at 4× throttle on a quiet machine: during the Testimonials and final runs the machine was busy
   (the unchanged baseline fell from ~55 to ~21fps), so those before → after fps pairs are not comparable
 
+## Real photos (December 2026, from his LinkedIn posts)
+
+- [x] Portrait, all 6 gallery slots and 4 recognition frames are real photos (`src/assets/photos/`); captions and dates
+  come from his own posts and the certificates shown. Crops show only him; certificate numbers and the QR code are blurred
+- [x] Added from his posts: Royal Fellow of SIFR (23 July 2025); Special Chief Guest, International Grand Conferment
+  Ceremony, Navi Mumbai (28 November 2026). Removed: "Receiving the Global Eminence Award" (that ceremony was online)
+- [ ] No photo yet, so not on the wall: Kampala chief guest (every photo shows Dr. Mansoor Nadir: needs consent),
+  Hall of Fame Magazine, IFEEL chairman
+- [ ] Consent: other people are recognisable in three gallery photos (Productivity Management at SIMSREE, The Power of
+  Observation, Business Communication at SIMSREE). Confirm, or swap for solo shots
+- [ ] LinkedIn copies are 1280px at most; replace with the originals if he has them
+
 ## Temporary build scaffolding (remove in later stages)
 
 - [ ] Delete `src/pages/style-test.astro` before launch (noindex and out of the sitemap, but still public)
