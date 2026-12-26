@@ -20,7 +20,7 @@
     "newRelease": "New release",
     "readMore": "About the book",
     "bulk": "Bulk orders for teams · Signed copies",
-    "bulkHref": "/contact?enquiry=books",
+    "bulkHref": "/contact",
     "excerptEyebrow": "From the book"
   },
   "frameworks": {
@@ -40,7 +40,7 @@
       "audience": "Audience"
     },
     "enquire": "Enquire about this programme",
-    "enquireHref": "/contact?enquiry=training",
+    "enquireHref": "/contact",
     "swipeHint": "Swipe to see all five programmes"
   },
   "gallery": {
@@ -71,28 +71,12 @@
     "eyebrow": "Contact",
     "display": "Let's build something *enduring*.",
     "title": "Let's start a *conversation*",
-    "intro": "Invitations to speak or train, advisory work, bulk book orders or a student's question — tell him a little about what you have in mind.",
-    "directTitle": "Prefer to talk?",
+    "intro": "Invitations to speak or train, advisory work, bulk book orders or a student's question — call or send a WhatsApp message.",
+    "directTitle": "Call or message",
     "call": "Call",
     "whatsapp": "WhatsApp",
     "email": "Email",
     "linkedin": "LinkedIn",
-    "form": {
-      "name": "Your name",
-      "email": "Email",
-      "phone": "Phone or WhatsApp",
-      "organisation": "Organisation",
-      "enquiry": "What would you like to talk about?",
-      "message": "Message",
-      "messageHint": "Dates, audience size and location help if it's an event.",
-      "optional": "optional",
-      "submit": "Send message",
-      "sending": "Sending…",
-      "success": "Thank you — your message is on its way.",
-      "error": "Sorry, the message couldn't be sent. Please try again in a moment.",
-      "notConnected": "The form isn't connected yet (Web3Forms key needed), so nothing was sent.",
-      "subject": "New enquiry from saifuddinkapasi.in"
-    },
     "instagram": "Instagram"
   },
   "pillars": {

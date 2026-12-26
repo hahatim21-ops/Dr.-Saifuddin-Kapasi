@@ -39,28 +39,6 @@
     "responseTime": "Usually replies within two working days.",
     "instagram": "https://www.instagram.com/saifuddinkapasi/"
   },
-  "enquiryTypes": [
-    {
-      "value": "speaking",
-      "label": "Speaking"
-    },
-    {
-      "value": "training",
-      "label": "Training"
-    },
-    {
-      "value": "consulting",
-      "label": "Consulting"
-    },
-    {
-      "value": "books",
-      "label": "Books & bulk orders"
-    },
-    {
-      "value": "students",
-      "label": "Students"
-    }
-  ],
   "inflectionPointLine": "Pioneering Possibilities. Redefining Results.",
   "nav": {
     "left": [
@@ -114,7 +92,7 @@
     "cta": {
       "label": "Invite me to speak",
       "short": "Invite to speak",
-      "href": "/contact?enquiry=speaking"
+      "href": "/contact"
     }
   }
 }

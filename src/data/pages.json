@@ -110,9 +110,9 @@
       }
     ],
     "reachTitle": "How to reach him",
-    "reach": "Write a few lines about who you are, where you study and what you would like help with. Choose “Students” on the contact form.",
+    "reach": "Call or send a WhatsApp message saying who you are, where you study and what you would like help with.",
     "cta": "Write to him",
-    "ctaHref": "/contact?enquiry=students"
+    "ctaHref": "/contact"
   },
   "speaking": {
     "meta": "Invite Dr. Saifuddin Kapasi to speak or train: growth mindset, productivity, customer-centric excellence, business communication and entrepreneurship programmes.",

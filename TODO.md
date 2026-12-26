@@ -11,7 +11,7 @@ or `placeholder: true` to find them all. This list is updated at every stage.
 - [ ] WhatsApp number (currently `910000000000`). It's used by the phone dock, the menu, the footer and Contact
 - [ ] While these are placeholders, the footer shows a "Placeholder contact details" tag. It goes away when `contact.placeholder` is set to `false`
 - [ ] Confirm the enquiry types: speaking, training, consulting, books, students
-- [ ] Web3Forms access key → `.env` as `PUBLIC_WEB3FORMS_KEY` (see `.env.example`), and the same variable in Vercel.
+- [x] Contact form removed (December 2026): Call and WhatsApp instead, so no Web3Forms key is needed
   Until it's set, the form shows "Form not connected yet" and sends nothing. After setting it, send one real test message
 - [ ] Domain: login for saifuddinkapasi.in to connect it to Vercel (it doesn't load at the moment)
 
@@ -312,7 +312,6 @@ Brief: MOTION_V4_PROMPT.md — Onda studio template's motion (not its look), reb
 - [ ] Email: empty in `src/data/site.json` → `contact`, so not shown. Fill it in and it appears everywhere
 - [x] From his Instagram: Hall of Fame cover, Guest of Honour 2025, BlueRose as publisher, interview and review links,
   his Online Overseas Education Consultancy role. Family and personal posts were left out
-- [ ] **Contact form**: needs a Web3Forms key (`PUBLIC_WEB3FORMS_KEY`); without it no message is sent
 - [x] "What people say": five short summaries, in our words, of public LinkedIn recommendations, labelled and linked.
   To use exact quotes, get each person's OK and paste their text
 - [x] Books, programmes, honours and the long bio are written from his posts and profile. Dr. Kapasi should read them once

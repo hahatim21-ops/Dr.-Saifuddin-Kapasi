@@ -79,7 +79,7 @@ const { contact } = site;
 
   // Visibility is tracked with IntersectionObservers (no per-frame layout
   // reads): the dock shows on phones once the hero is passed, and steps aside
-  // at the first "stop" region (the contact form) or the footer.
+  // at the first "stop" region (the contact section) or the footer.
   const phone = window.matchMedia('(max-width: 767.98px)');
   let pastHero = false;
   let footerNear = false;

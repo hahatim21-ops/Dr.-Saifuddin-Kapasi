@@ -67,7 +67,7 @@ const programmes = await Promise.all(
                     <Content />
                   </div>
                 )}
-                <a href={`/contact?enquiry=training&programme=${entry.id}`} class="sp__cta link-grow-line">
+                <a href="/contact" class="sp__cta link-grow-line">
                   {p.programmeCta} <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -116,7 +116,7 @@ const programmes = await Promise.all(
       </div>
     </section>
 
-    <ContactSection defaultEnquiry="speaking" />
+    <ContactSection />
   </main>
 </Base>
 
