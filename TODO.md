@@ -308,8 +308,8 @@ Brief: MOTION_V4_PROMPT.md — Onda studio template's motion (not its look), reb
 ## Content filled in and still needed (December 2026)
 
 - [x] Mobile number added (+91 70452 53786): Call button, contact list, footer, menu and phone dock
-- [ ] WhatsApp and email: empty in `src/data/site.json` → `contact`, so not shown. Fill either one in and it appears
-  everywhere (WhatsApp as digits only, e.g. 917045253786)
+- [x] WhatsApp added on the same number (confirmed December 2026)
+- [ ] Email: empty in `src/data/site.json` → `contact`, so not shown. Fill it in and it appears everywhere
 - [x] From his Instagram: Hall of Fame cover, Guest of Honour 2025, BlueRose as publisher, interview and review links,
   his Online Overseas Education Consultancy role. Family and personal posts were left out
 - [ ] **Contact form**: needs a Web3Forms key (`PUBLIC_WEB3FORMS_KEY`); without it no message is sent
