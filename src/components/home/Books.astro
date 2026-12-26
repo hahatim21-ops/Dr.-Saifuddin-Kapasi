@@ -9,7 +9,7 @@
  *   book. Phones/tablets: a still prism sits beside the excerpt instead.
  * - Titles and the excerpt fade up (Tier 2).
  * Per book: "New release" pill, two-tone serif title, pitch, one quote, buy
- * links and the bulk-order line. Phones: cover above text; ≥768px: side by
+ * links. Phones: cover above text; ≥768px: side by
  * side, alternating (Beyond Ideas has its cover on the right, so the spectrum
  * fans toward it).
  */
@@ -149,11 +149,6 @@ const isLive = (url: string) => url && url !== '#';
                       <span class="placeholder-tag">{pending.map((l) => l.label).join(', ')} link to come</span>
                     </p>
                   )}
-                  <p class="book__bulk" data-reveal style="--i:5">
-                    <a href={home.books.bulkHref} class="link-grow-line">
-                      {home.books.bulk}
-                    </a>
-                  </p>
                 </div>
               </article>
             );
@@ -378,16 +373,6 @@ const isLive = (url: string) => url && url !== '#';
   }
   .book__pending {
     margin-top: 0.75rem;
-  }
-  .book__bulk {
-    margin-top: 1.25rem;
-    font-weight: 600;
-    color: var(--color-brass-light);
-  }
-  .book__bulk a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
   }
 
   /* ---------- Excerpt ---------- */

@@ -2,8 +2,8 @@
 /**
  * /books — both books on one page (Motion v3: replaces /books/beyond-ideas and
  * /books/beyond-satisfaction, which now redirect to #<slug> here). An index of
- * the two covers with a one-line pitch each, then each book in full, then
- * bulk orders. The nav's "Books" link lands here instead of mid-home.
+ * the two covers with a one-line pitch each, then each book in full.
+ * The nav's "Books" link lands here instead of mid-home.
  */
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
@@ -52,19 +52,6 @@ const jsonLd = await Promise.all(
     </nav>
 
     {books.map((b, i) => <BookDetail book={b} first={i === 0} />)}
-
-    <!-- Bulk orders -->
-    <section id="bulk" class="page-section container-content" aria-labelledby="bulk-title">
-      <div class="bk-bulk" data-reveal>
-        <div>
-          <h2 id="bulk-title" class="page-section__title" data-split="lines">{home.books.bulk}</h2>
-          <p class="mt-3 text-stone prose-measure">{p.bulk}</p>
-        </div>
-        <a href={home.books.bulkHref} class="btn btn-primary" data-magnetic>
-          {p.bulkCta} <Icon name="arrow-right" size={18} class="btn-arrow" />
-        </a>
-      </div>
-    </section>
   </main>
 </Base>
 
@@ -127,15 +114,5 @@ const jsonLd = await Promise.all(
     .bk-index__item:hover :global(.bk-index__arrow) {
       transform: translateY(3px);
     }
-  }
-  .bk-bulk {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: clamp(1.75rem, 4vw, 3rem);
-    border: 1px solid var(--color-hairline);
-    border-radius: 8px;
   }
 </style>

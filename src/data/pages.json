@@ -206,13 +206,11 @@
     "contents": "The four stages",
     "praise": "Praise",
     "buy": "Get the book",
-    "bulk": "Ordering for a team, a class or an event? Bulk orders and signed copies are available.",
-    "bulkCta": "Ask about bulk orders",
     "sample": "Read a sample chapter (PDF)",
     "other": "The other book"
   },
   "contact": {
-    "meta": "Contact Dr. Saifuddin Kapasi to invite him to speak or train, for advisory work, bulk book orders or student questions.",
+    "meta": "Contact Dr. Saifuddin Kapasi to invite him to speak or train, for advisory work or student questions.",
     "eyebrow": "Contact",
     "mapLabel": "South Mumbai on Google Maps",
     "mapHref": "https://www.google.com/maps/search/?api=1&query=South+Mumbai"

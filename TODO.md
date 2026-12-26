@@ -42,7 +42,7 @@ or `placeholder: true` to find them all. This list is updated at every stage.
 - [ ] Beyond Satisfaction: a reader review, with permission to quote
 - [ ] Beyond Ideas: a 60–90-word excerpt for the green band
 - [ ] Table of contents and a sample chapter PDF for each book page
-- [ ] Bulk-order and signed-copy process (who handles it, minimum quantity)
+- [x] Bulk orders and signed copies removed from the site (December 2026)
 - [ ] Covers: replace `src/assets/placeholders/cover-beyond-ideas.jpg` and `cover-beyond-satisfaction.jpg`
   (2:3, at least 1000 × 1500), then update `cover` and `coverAlt` in each book file.
   Buy links set to `#` show a "… link to come" tag on the home page instead of a button
